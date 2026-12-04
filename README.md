@@ -1,0 +1,77 @@
+# DexFolio
+
+Site demonstrativo de um fichário digital 3×3 para cartas de TCG, inspirado no visual e nas funções do Colecionadex.
+
+## Como abrir
+
+Abra `index.html` no navegador para acessar a página inicial. A home e o fichário são estáticos e não exigem instalação, Node.js ou servidor; apenas o cadastro exige PHP e MySQL.
+
+Para acessar o fichário completo, abra `collection.html`.
+
+Para uma visualização mais consistente, também é possível servir a pasta com qualquer servidor HTTP estático.
+
+## Cadastro de usuário
+
+A página `cadastro.php` cadastra usuários no banco `POKEMON`, tabela `USUARIO`, do MySQL 8.0 usando PDO, consultas preparadas, token CSRF e `password_hash`. O formulário coleta nome, CPF, e-mail, contato e senha.
+
+### Configurar o banco
+
+1. Abra `database/schema.sql` no MySQL Workbench e execute o script.
+2. Copie `config/database.local.example.php` para `config/database.local.php`.
+3. Ajuste host, porta, nome do banco, usuário e senha no arquivo local.
+4. Inicie o MySQL Server e o Apache/PHP.
+5. Abra `cadastro.php` pelo navegador.
+
+O MySQL Workbench administra o MySQL Server; ele não substitui o servidor MySQL nem o runtime PHP. Em instalações XAMPP locais, as configurações usuais são `127.0.0.1`, porta `3306`, banco `POKEMON` e usuário `root`.
+
+Se a tabela `USUARIO` já tiver sido criada pelo script antigo, execute uma única vez `database/migration-usuario.sql`. A coluna `SENHA_USUARIO` guarda apenas o hash da senha e o contato usa `VARCHAR(15)` para aceitar DDD e números com 10 ou 11 dígitos.
+
+O arquivo `config/database.local.php` está ignorado pelo Git para evitar publicação de credenciais. As mesmas opções podem ser fornecidas por `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASS`.
+
+## Login
+
+A página `login.php` autentica por e-mail e senha no banco `pokemontcg`, tabela `usuario`. A senha é comparada usando SHA-256 em formato binário, compatível com a coluna `usuario_senha BINARY(32)` do trabalho escolar. Após o acesso, o usuário é redirecionado para `collection.html`.
+
+Para um projeto em produção, prefira `password_hash`/`password_verify` com uma coluna `VARCHAR(255)` em vez de SHA-256 simples.
+
+## Recursos
+
+### Página inicial
+
+- Hero com prévia 3D do fichário e chamada para abrir a demonstração.
+- Métricas calculadas a partir dos dados reais da coleção.
+- Destaques das cartas, resumo dos recursos e etapas de uso.
+- Layout responsivo para desktop, tablet e celular.
+
+### Fichário
+
+- Fichário 3×3 com 20 folhas e visualização em livro ou página individual.
+- Navegação entre páginas com animação de virada direcionada para frente e para trás, atalhos de teclado e indicador de posição.
+- Modo colorido / preto e branco.
+- Visualização ampliada em tela cheia.
+- Arrastar e soltar para reorganizar as cartas, com a posição persistida no `localStorage`.
+- Filtro por raridade e busca por nome, set ou número.
+- Modal com detalhes, raridade e valores Liga/Myp.
+- Exportação da página atual ou do spread atual em PNG.
+- Layout responsivo para desktop, tablet e celular.
+
+## Arquivos
+
+- `index.html` — página inicial do DexFolio.
+- `collection.html` — página completa do fichário.
+- `home.css` — estilos da página inicial.
+- `styles.css` — tema, componentes compartilhados e estilos do fichário.
+- `home.js` — preenchimento dos grids, métricas e showcase da home.
+- `app.js` — estado, navegação, filtros, arrastar/soltar, modal e exportação do fichário.
+- `data/collection.js` — dados compactos da coleção usada na demonstração.
+- `assets/collection/` — imagens locais dos registros adicionais da coleção.
+- `cadastro.php` — página de cadastro de usuário com PHP e MySQL 8.0.
+- `cadastro.css` — estilos da página de cadastro.
+- `config/database.php` — configuração-base da conexão PDO.
+- `config/database.local.example.php` — modelo de configuração local do banco.
+- `database/schema.sql` — criação do banco `POKEMON` e das tabelas do projeto.
+- `database/migration-usuario.sql` — migração da tabela `USUARIO` criada pelo script antigo.
+
+## Dados
+
+A coleção exibida foi preparada a partir do fichário público usado como referência. As imagens das cartas são carregadas dos endereços públicos fornecidos pela fonte, e os registros adicionais da coleção foram salvos localmente em `assets/collection/`. Os valores e a organização são demonstrativos e podem ser atualizados diretamente em `data/collection.js`.

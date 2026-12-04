@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DexFolio — organize sua coleção de cartas em um fichário digital 3×3, com filtros, valores e visualização em tela cheia."
+    />
+    <meta name="theme-color" content="#17131d" />
+    <title>DexFolio — Seu fichário de cartas, online</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+
+  <body class="home-page">
+    <div class="page-glow page-glow--orange" aria-hidden="true"></div>
+    <div class="page-glow page-glow--purple" aria-hidden="true"></div>
+
+    <header class="site-header home-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio">
+          <span class="brand-ball" aria-hidden="true">
+            <span class="brand-ball__half"></span>
+            <span class="brand-ball__line"></span>
+            <span class="brand-ball__button"></span>
+          </span>
+          <span class="brand-copy">
+            <strong>DexFolio</strong>
+            <small>Seu fichário de cartas</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a class="main-nav__link is-active" href="#inicio">Início</a>
+          <a class="main-nav__link" href="collection.html">Fichário</a>
+          <a class="main-nav__link" href="#recursos">Recursos</a>
+          <a class="main-nav__link" href="#colecao">Coleção</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="button button--ghost" href="collection.html">Ver demonstração</a>
+          <a class="button button--primary" href="collection.html">
+            Abrir fichário
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="home-hero">
+        <div class="home-container home-hero__grid">
+          <div class="home-hero__copy">
+            <div class="home-eyebrow">
+              <span class="home-eyebrow__spark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" /></svg>
+              </span>
+              <span>Colecione, organize e acompanhe</span>
+            </div>
+
+            <h1>
+              Sua coleção merece um
+              <span>fichário de verdade.</span>
+            </h1>
+
+            <p class="home-hero__lead">
+              Organize suas cartas como no papel, visualize cada página em 3×3 e encontre
+              qualquer raridade em segundos. O DexFolio leva sua coleção para a era digital
+              sem perder a sensação de folhear um fichário.
+            </p>
+
+            <div class="home-hero__actions">
+              <a class="button button--primary home-button--large" href="collection.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H12v17H7.5A3.5 3.5 0 0 0 4 22V5.5ZM20 5.5A3.5 3.5 0 0 0 16.5 2H12v17h4.5A3.5 3.5 0 0 1 20 22V5.5Z" />
+                </svg>
+                Explorar o fichário
+              </a>
+              <a class="button button--outline home-button--large" href="#recursos">
+                Conhecer recursos
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+              </a>
+            </div>
+
+            <div class="home-proof">
+              <div class="home-proof__avatars" aria-hidden="true">
+                <img src="https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/PFL/PFL_125_R_PT_LG.png" alt="" loading="lazy" decoding="async" />
+                <img src="https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/BKT/BKT_158_R_PT_LG.png" alt="" loading="lazy" decoding="async" />
+                <img src="https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/DRI/DRI_241_R_PT_LG.png" alt="" loading="lazy" decoding="async" />
+                <span>+43</span>
+              </div>
+              <div>
+                <div class="home-proof__stars" aria-label="5 de 5 estrelas">★★★★★</div>
+                <p>Uma experiência feita para quem leva a coleção a sério.</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="home-hero__visual"
+            role="img"
+            aria-label="Prévia de um fichário digital 3 por 3 com cartas da coleção"
+          >
+            <div class="showcase-glow" aria-hidden="true"></div>
+
+            <div class="floating-note floating-note--top" aria-hidden="true">
+              <span class="floating-note__icon">
+                <svg viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" /></svg>
+              </span>
+              <span><strong>Ilustração rara</strong><small>Encontrada em segundos</small></span>
+            </div>
+
+            <div class="mock-binder" aria-hidden="true">
+              <div class="mock-binder__cover mock-binder__cover--back"></div>
+              <div class="mock-page mock-page--left">
+                <div class="mock-page__top"><span>PÁGINA 1</span><span>DEXFOLIO</span></div>
+                <div class="mock-card-grid" data-home-page="left"></div>
+              </div>
+              <div class="mock-spine"><span></span><span></span><span></span></div>
+              <div class="mock-page mock-page--right">
+                <div class="mock-page__top"><span>PÁGINA 2</span><span>3×3</span></div>
+                <div class="mock-card-grid" data-home-page="right"></div>
+              </div>
+            </div>
+
+            <div class="floating-note floating-note--bottom" aria-hidden="true">
+              <span class="floating-note__icon floating-note__icon--green">
+                <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+              </span>
+              <span><strong>Tudo no lugar</strong><small>Arraste e reordene</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-container home-metrics" aria-label="Destaques da coleção">
+          <article>
+            <strong data-home-count>43</strong>
+            <span>cartas no acervo</span>
+          </article>
+          <article>
+            <strong>20</strong>
+            <span>folhas no fichário</span>
+          </article>
+          <article>
+            <strong>10</strong>
+            <span>grupos de raridade</span>
+          </article>
+          <article>
+            <strong data-home-total>—</strong>
+            <span>em valores Liga</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-marquee" aria-label="Tipos de cartas suportados">
+        <div class="home-container home-marquee__inner">
+          <span>Cartas Pokémon TCG</span>
+          <i></i>
+          <span>Jogos de cartas</span>
+          <i></i>
+          <span>Coleções privadas</span>
+          <i></i>
+          <span>Raridades e valores</span>
+        </div>
+      </section>
+
+      <section class="home-section home-features" id="recursos">
+        <div class="home-container">
+          <div class="home-section__heading home-section__heading--center">
+            <span class="section-kicker">Feito para a sua coleção</span>
+            <h2>Mais que um visualizador.<br />Um fichário completo.</h2>
+            <p>Cada detalhe foi pensado para tornar a organização e a consulta mais simples.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card feature-card--wide">
+              <div class="feature-card__visual feature-card__visual--binder" aria-hidden="true">
+                <div class="mini-binder">
+                  <div class="mini-binder__page"></div>
+                  <div class="mini-binder__page"></div>
+                  <div class="mini-binder__page"></div>
+                </div>
+              </div>
+              <div class="feature-card__copy">
+                <span class="feature-card__icon">
+                  <svg viewBox="0 0 24 24"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H12v17H7.5A3.5 3.5 0 0 0 4 22V5.5ZM20 5.5A3.5 3.5 0 0 0 16.5 2H12v17h4.5A3.5 3.5 0 0 1 20 22V5.5Z" /></svg>
+                </span>
+                <h3>Fichário 3×3 de verdade</h3>
+                <p>Folheie páginas duplas, use o modo página individual e sinta a mesma organização de um fichário físico.</p>
+                <a href="collection.html">Abrir demonstração <span>→</span></a>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-card__icon feature-card__icon--purple">
+                <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></svg>
+              </span>
+              <h3>Arraste e reordene</h3>
+              <p>Mova cartas entre os espaços com arrastar e soltar. A posição fica salva automaticamente.</p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-card__icon feature-card__icon--blue">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+              </span>
+              <h3>Busca instantânea</h3>
+              <p>Encontre cartas por nome, set, número ou grupo de raridade sem interromper a navegação.</p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-card__icon feature-card__icon--yellow">
+                <svg viewBox="0 0 24 24"><path d="M4 7h16v11H4zM7 7V5h10v2M8 12h8" /></svg>
+              </span>
+              <h3>Valores sempre visíveis</h3>
+              <p>Acompanhe os totais Liga e Myp e consulte os valores individuais de cada carta.</p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-card__icon feature-card__icon--pink">
+                <svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
+              </span>
+              <h3>Tela cheia e exportação</h3>
+              <p>Use o modo sem distrações ou exporte qualquer página do fichário como imagem PNG.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section home-how">
+        <div class="home-container home-how__grid">
+          <div class="home-how__copy">
+            <span class="section-kicker">Simples desde o primeiro clique</span>
+            <h2>Da caixa de cartas ao fichário digital.</h2>
+            <p>
+              Você não precisa aprender nada complicado. Abra a coleção, escolha um espaço e
+              comece a organizar.
+            </p>
+
+            <ol class="how-list">
+              <li>
+                <span>01</span>
+                <div><strong>Abra seu fichário</strong><p>Escolha entre a visão de livro ou página individual.</p></div>
+              </li>
+              <li>
+                <span>02</span>
+                <div><strong>Posicione as cartas</strong><p>Arraste cada carta para o espaço que preferir.</p></div>
+              </li>
+              <li>
+                <span>03</span>
+                <div><strong>Compartilhe e acompanhe</strong><p>Filtre, consulte valores e mostre a coleção com orgulho.</p></div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="home-how__visual" aria-hidden="true">
+            <div class="phone-frame">
+              <div class="phone-frame__top"><span></span><strong>151</strong><span></span></div>
+              <div class="phone-frame__screen">
+                <div class="phone-toolbar"><span>PÁGINA 1</span><i></i><i></i><i></i></div>
+                <div class="phone-cards" data-home-phone></div>
+                <div class="phone-pagination"><span>←</span><strong>1 / 20</strong><span>→</span></div>
+              </div>
+            </div>
+            <div class="home-how__orbit home-how__orbit--one"></div>
+            <div class="home-how__orbit home-how__orbit--two"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section home-showcase" id="colecao">
+        <div class="home-container">
+          <div class="home-section__heading home-showcase__heading">
+            <div>
+              <span class="section-kicker">Sua coleção em destaque</span>
+              <h2>Todas as cartas, um lugar só.</h2>
+            </div>
+            <a class="button button--outline" href="collection.html">
+              Ver fichário completo
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </a>
+          </div>
+
+          <div class="showcase-grid" data-home-showcase></div>
+        </div>
+      </section>
+
+      <section class="home-cta">
+        <div class="home-container">
+          <div class="home-cta__panel">
+            <div class="home-cta__glow" aria-hidden="true"></div>
+            <div class="home-cta__ball" aria-hidden="true"><span></span></div>
+            <div class="home-cta__copy">
+              <span class="section-kicker">Pronto para começar?</span>
+              <h2>Transforme sua coleção em um fichário que você realmente quer usar.</h2>
+              <p>Sem instalação, sem complicação. Abra a demonstração e comece a organizar agora.</p>
+            </div>
+            <a class="button home-button--large home-button--light" href="collection.html">
+              Explorar agora
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <div class="home-container home-footer__grid">
+        <div class="home-footer__brand">
+          <a class="brand" href="#inicio">
+            <span class="brand-ball brand-ball--small" aria-hidden="true">
+              <span class="brand-ball__half"></span>
+              <span class="brand-ball__line"></span>
+              <span class="brand-ball__button"></span>
+            </span>
+            <span class="brand-copy"><strong>DexFolio</strong><small>Seu fichário de cartas</small></span>
+          </a>
+          <p>Seu fichário de cartas, online.</p>
+        </div>
+
+        <div class="home-footer__links">
+          <div><strong>Produto</strong><a href="collection.html">Fichário</a><a href="#recursos">Recursos</a><a href="#colecao">Coleção</a></div>
+          <div><strong>Projeto</strong><a href="#inicio">Sobre</a><a href="collection.html">Demonstração</a><a href="#inicio">Voltar ao topo</a></div>
+        </div>
+      </div>
+      <div class="home-container home-footer__bottom">
+        <span>© 2026 DexFolio. Todos os direitos reservados.</span>
+        <span>Projeto demonstrativo inspirado em fichários digitais de TCG.</span>
+      </div>
+    </footer>
+
+    <script src="data/collection.js"></script>
+    <script src="home.js"></script>
+  </body>
+</html>

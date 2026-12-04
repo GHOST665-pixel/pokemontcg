@@ -1,0 +1,10 @@
+-- Execute apenas uma vez se a tabela USUARIO já foi criada
+-- com o script antigo, que não tinha senha e índices únicos.
+
+USE POKEMON;
+
+ALTER TABLE USUARIO
+    ADD COLUMN SENHA_USUARIO VARCHAR(255) NOT NULL AFTER EMAIL_USUARIO,
+    MODIFY CONTATO_USUARIO VARCHAR(15) NOT NULL,
+    ADD UNIQUE KEY UQ_USUARIO_CPF (CPF_USUARIO),
+    ADD UNIQUE KEY UQ_USUARIO_EMAIL (EMAIL_USUARIO);

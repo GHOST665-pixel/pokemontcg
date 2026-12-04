@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DexFolio — um fichário digital 3×3 para organizar, valor e navegar por cartas de TCG."
+    />
+    <meta name="theme-color" content="#17131d" />
+    <title>151 — Coleção @o.colecionador | DexFolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="page-glow page-glow--orange" aria-hidden="true"></div>
+    <div class="page-glow page-glow--purple" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-ball" aria-hidden="true">
+            <span class="brand-ball__half"></span>
+            <span class="brand-ball__line"></span>
+            <span class="brand-ball__button"></span>
+          </span>
+          <span class="brand-copy">
+            <strong>DexFolio</strong>
+            <small>Seu fichário de cartas</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a class="main-nav__link is-active" href="#fichario">Fichário</a>
+          <a class="main-nav__link" href="#cartas">Cartas</a>
+          <a class="main-nav__link" href="#colecao">Coleção</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="button button--ghost" href="login.php">Entrar</a>
+          <a class="button button--primary" href="cadastro.php">Criar conta</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="collection-hero" aria-labelledby="collection-title">
+        <div class="collection-hero__top">
+          <div class="collection-heading">
+            <div class="eyebrow">
+              <span class="eyebrow__dot"></span>
+              Coleção pública
+            </div>
+
+            <div class="title-row">
+              <button class="title-menu" type="button" aria-label="Opções do fichário">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 7h14M8 12h8M10 17h4" />
+                </svg>
+              </button>
+              <h1 id="collection-title">
+                <span class="title-number">151</span>
+                <span class="title-owner">
+                  Coleção de
+                  <a href="#colecao">@o.colecionador</a>
+                  <span class="pro-badge">PRO</span>
+                </span>
+              </h1>
+            </div>
+
+            <p class="collection-description">
+              Um fichário digital 3×3 para explorar a coleção, comparar raridades e
+              acompanhar valores.
+            </p>
+          </div>
+
+          <button class="button button--outline collection-hero__action" type="button" data-expand>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+            </svg>
+            Expandir fichário
+          </button>
+        </div>
+
+        <div class="stats-grid" aria-label="Resumo da coleção">
+          <article class="stat-card stat-card--format">
+            <span class="stat-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+            </span>
+            <span class="stat-card__content">
+              <small>Formato</small>
+              <strong id="formatStat">3×3 • 20 folhas</strong>
+            </span>
+          </article>
+
+          <article class="stat-card stat-card--liga">
+            <span class="stat-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 7h16v11H4zM7 7V5h10v2M8 12h8" />
+              </svg>
+            </span>
+            <span class="stat-card__content">
+              <small>Liga</small>
+              <strong id="ligaStat">R$ 3.066,34</strong>
+            </span>
+          </article>
+
+          <article class="stat-card stat-card--myp">
+            <span class="stat-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 8h14l-1 12H6L5 8ZM9 8a3 3 0 0 1 6 0" />
+              </svg>
+            </span>
+            <span class="stat-card__content">
+              <small>Myp</small>
+              <strong id="mypStat">R$ 2.685,90</strong>
+            </span>
+          </article>
+
+          <article class="stat-card stat-card--cards">
+            <span class="stat-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M7 3h10a2 2 0 0 1 2 2v16l-7-4-7 4V5a2 2 0 0 1 2-2Z" />
+              </svg>
+            </span>
+            <span class="stat-card__content">
+              <small>Acervo</small>
+              <strong id="cardsStat">43 cartas</strong>
+            </span>
+          </article>
+        </div>
+
+        <div class="rarity-section">
+          <div class="rarity-section__heading">
+            <span>Raridades</span>
+            <button class="text-button" type="button" id="clearRarity">Ver todas</button>
+          </div>
+          <div class="rarity-strip" id="rarityStrip" role="group" aria-label="Filtrar por raridade"></div>
+        </div>
+      </section>
+
+      <section class="binder-section" id="fichario" aria-labelledby="binder-heading">
+        <div class="binder-heading">
+          <div>
+            <span class="section-kicker">Visualizador</span>
+            <h2 id="binder-heading">Explore o fichário</h2>
+          </div>
+
+          <div class="view-switch" role="group" aria-label="Modo de visualização">
+            <button class="view-switch__button is-active" type="button" data-view="book">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5.5A3.5 3.5 0 0 1 6.5 2H11v17H6.5A3.5 3.5 0 0 0 3 22V5.5ZM21 5.5A3.5 3.5 0 0 0 17.5 2H13v17h4.5A3.5 3.5 0 0 1 21 22V5.5Z" />
+              </svg>
+              Modo fichário
+            </button>
+            <button class="view-switch__button" type="button" data-view="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+                <path d="M9 6h6M9 10h6M9 14h6M9 18h4" />
+              </svg>
+              Modo página
+            </button>
+          </div>
+        </div>
+
+        <div class="viewer-card">
+          <div class="viewer-toolbar">
+            <div class="viewer-toolbar__status">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="viewerStatus">Páginas 1–2 de 20</span>
+            </div>
+
+            <div class="viewer-toolbar__actions">
+              <button class="toolbar-button" type="button" id="colorToggle" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3a9 9 0 0 1 0 18Z" />
+                </svg>
+                <span>Colorido</span>
+              </button>
+              <button class="toolbar-button" type="button" id="exportButton">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+                </svg>
+                <span>Exportar PNG</span>
+              </button>
+              <button class="toolbar-button" type="button" id="resetLayout">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4v6h6M20 20v-6h-6M5.6 15a7 7 0 0 0 11.7 2.7L20 14M4 10l2.7-3.7A7 7 0 0 1 18.4 9" />
+                </svg>
+                <span>Restaurar</span>
+              </button>
+              <button class="toolbar-button toolbar-button--primary" type="button" data-expand>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+                </svg>
+                <span class="toolbar-button__desktop">Expandir</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-notice" id="filterNotice" hidden>
+            <span>
+              Mostrando <strong id="filterName">todas as raridades</strong>
+            </span>
+            <button type="button" id="clearRarityInline">Limpar filtro</button>
+          </div>
+
+          <div class="binder-stage" id="binderStage">
+            <div class="binder-stage__halo" aria-hidden="true"></div>
+
+            <button class="page-arrow page-arrow--previous" type="button" id="previousPage" aria-label="Página anterior">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+
+            <div class="book-area" id="bookArea">
+              <div class="book-pages" id="bookPages" aria-live="polite"></div>
+              <div class="page-turn-layer" id="bookTurnLayer" aria-hidden="true"></div>
+            </div>
+
+            <button class="page-arrow page-arrow--next" type="button" id="nextPage" aria-label="Próxima página">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+
+            <div class="stage-hint">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 7h8M8 12h8M8 17h5M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+              </svg>
+              Arraste as cartas entre os espaços
+            </div>
+          </div>
+
+          <div class="viewer-pagination">
+            <button class="pagination-button" type="button" id="previousPageBottom">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              Anterior
+            </button>
+            <div class="pagination-status">
+              <strong id="pageStatus">Páginas 1–2</strong>
+              <span>de 20 folhas</span>
+            </div>
+            <button class="pagination-button pagination-button--next" type="button" id="nextPageBottom">
+              Próximo
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cards-section" id="cartas" aria-labelledby="cards-heading">
+        <div class="cards-section__header">
+          <div>
+            <span class="section-kicker">Acervo digital</span>
+            <h2 id="cards-heading">Todas as cartas</h2>
+            <p id="cardsResultLabel">43 cartas na coleção</p>
+          </div>
+
+          <label class="search-box" for="cardSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input id="cardSearch" type="search" placeholder="Buscar carta, set ou número..." autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="card-grid" id="cardGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-state__ball" aria-hidden="true"></span>
+          <h3>Nenhuma carta encontrada</h3>
+          <p>Tente outro nome, set ou limpe o filtro de raridade.</p>
+        </div>
+      </section>
+
+      <section class="collection-note" id="colecao">
+        <div class="collection-note__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" />
+          </svg>
+        </div>
+        <div>
+          <span class="section-kicker">Coleção compartilhada</span>
+          <h2>Um fichário feito para a sua coleção</h2>
+          <p>
+            Navegue como um fichário real, reordene cartas por arrastar e solte e use os
+            filtros para encontrar rapidamente qualquer raridade.
+          </p>
+        </div>
+        <button class="button button--primary" type="button" data-expand>
+          Abrir em tela cheia
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__brand">
+        <span class="brand-ball brand-ball--small" aria-hidden="true">
+          <span class="brand-ball__half"></span>
+          <span class="brand-ball__line"></span>
+          <span class="brand-ball__button"></span>
+        </span>
+        <div>
+          <strong>DexFolio</strong>
+          <span>Seu fichário de cartas, online.</span>
+        </div>
+      </div>
+      <p>Projeto de demonstração inspirado em fichários digitais de TCG.</p>
+      <div class="site-footer__links">
+        <a href="#fichario">Fichário</a>
+        <a href="#cartas">Cartas</a>
+        <a href="#colecao">Sobre</a>
+      </div>
+    </footer>
+
+    <div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <button class="modal__backdrop" type="button" data-close-modal aria-label="Fechar detalhes"></button>
+      <div class="modal__panel">
+        <button class="modal__close" type="button" data-close-modal aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <div class="modal__content" id="modalContent"></div>
+      </div>
+    </div>
+
+    <div class="fullscreen-viewer" id="fullscreenViewer" role="dialog" aria-modal="true" aria-label="Fichário em tela cheia" hidden>
+      <div class="fullscreen-viewer__topbar">
+        <div class="fullscreen-viewer__identity">
+          <span class="live-dot" aria-hidden="true"></span>
+          <strong>151</strong>
+          <span id="fullscreenStatus">Páginas 1–2 de 20</span>
+        </div>
+        <div class="fullscreen-viewer__actions">
+          <button class="toolbar-button" type="button" id="fullscreenColorToggle" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 1 0 18Z" />
+            </svg>
+            <span>Colorido</span>
+          </button>
+          <button class="toolbar-button" type="button" id="fullscreenNative">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" />
+            </svg>
+            <span>Tela cheia</span>
+          </button>
+          <button class="toolbar-button toolbar-button--primary" type="button" id="closeFullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            <span>Fechar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="fullscreen-viewer__body">
+        <button class="page-arrow page-arrow--previous" type="button" id="fullscreenPrevious" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <div class="fullscreen-book" id="fullscreenBook">
+          <div class="fullscreen-pages" id="fullscreenPages" aria-live="polite"></div>
+          <div class="page-turn-layer" id="fullscreenTurnLayer" aria-hidden="true"></div>
+        </div>
+        <button class="page-arrow page-arrow--next" type="button" id="fullscreenNext" aria-label="Próxima página">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="data/collection.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

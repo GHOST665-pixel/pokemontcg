@@ -1,0 +1,180 @@
+<?php
+
+declare(strict_types=1);
+
+session_start();
+
+if (!empty($_SESSION['usuario_id'])) {
+    header('Location: collection.html');
+    exit;
+}
+
+function escapeHtml(mixed $value): string
+{
+    return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+$email = '';
+$error = null;
+$databaseError = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = strtolower(trim((string) ($_POST['email'] ?? '')));
+    $password = (string) ($_POST['password'] ?? '');
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
+        $error = 'Informe um e-mail válido e uma senha.';
+    } else {
+        try {
+            $config = require __DIR__ . '/config/database.php';
+            $config['database'] = 'pokemontcg';
+
+            $dsn = sprintf(
+                'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
+                $config['host'],
+                $config['port'],
+                $config['database']
+            );
+
+            $pdo = new PDO($dsn, (string) $config['username'], (string) $config['password'], [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]);
+
+            $statement = $pdo->prepare(
+                'SELECT usuario_id, usuario_username, usuario_primnome, usuario_sobrenome, usuario_email
+                 FROM usuario
+                 WHERE usuario_email = :email AND usuario_senha = :senha
+                 LIMIT 1'
+            );
+            $statement->bindValue(':email', $email, PDO::PARAM_STR);
+            $statement->bindValue(':senha', hash('sha256', $password, true), PDO::PARAM_LOB);
+            $statement->execute();
+            $user = $statement->fetch();
+
+            if ($user) {
+                session_regenerate_id(true);
+                $_SESSION['usuario_id'] = (int) $user['usuario_id'];
+                $_SESSION['usuario_username'] = $user['usuario_username'];
+                $_SESSION['usuario_nome'] = $user['usuario_primnome'] . ' ' . $user['usuario_sobrenome'];
+                $_SESSION['usuario_email'] = $user['usuario_email'];
+
+                header('Location: collection.html');
+                exit;
+            }
+
+            $error = 'E-mail ou senha incorretos.';
+        } catch (PDOException $exception) {
+            error_log('Erro no login: ' . $exception->getMessage());
+            $databaseError = 'Não foi possível conectar ao banco de dados. Verifique se o MySQL está em execução.';
+        }
+    }
+}
+?>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Acesse sua conta no DexFolio." />
+    <meta name="theme-color" content="#17131d" />
+    <title>Entrar — DexFolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="cadastro.css" />
+  </head>
+
+  <body class="cadastro-page">
+    <header class="site-header cadastro-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="DexFolio — página inicial">
+          <span class="brand-ball" aria-hidden="true">
+            <span class="brand-ball__half"></span>
+            <span class="brand-ball__line"></span>
+            <span class="brand-ball__button"></span>
+          </span>
+          <span class="brand-copy">
+            <strong>DexFolio</strong>
+            <small>Seu fichário de cartas</small>
+          </span>
+        </a>
+        <a class="button button--ghost cadastro-header__back" href="index.html">Voltar para a home</a>
+      </div>
+    </header>
+
+    <main class="cadastro-main">
+      <section class="cadastro-layout" aria-labelledby="login-title">
+        <div class="cadastro-intro">
+          <span class="cadastro-kicker"><span aria-hidden="true">✦</span> Bem-vindo de volta</span>
+          <h1 id="login-title">Sua coleção está esperando.</h1>
+          <p class="cadastro-intro__text">
+            Entre com seu e-mail e sua senha para acessar seu fichário digital.
+          </p>
+        </div>
+
+        <div class="cadastro-card">
+          <div class="cadastro-card__heading">
+            <span>Entrar</span>
+            <h2>Acesse sua conta</h2>
+            <p>Use os dados cadastrados para continuar.</p>
+          </div>
+
+          <?php if ($error !== null): ?>
+            <div class="cadastro-alert cadastro-alert--error" role="alert">
+              <span aria-hidden="true">!</span>
+              <p><?= escapeHtml($error) ?></p>
+            </div>
+          <?php endif; ?>
+
+          <?php if ($databaseError !== null): ?>
+            <div class="cadastro-alert cadastro-alert--error" role="alert">
+              <span aria-hidden="true">!</span>
+              <p><?= escapeHtml($databaseError) ?></p>
+            </div>
+          <?php endif; ?>
+
+          <form class="cadastro-form" method="post" action="login.php">
+            <div class="form-field">
+              <label for="email">E-mail</label>
+              <input
+                class="form-control"
+                id="email"
+                name="email"
+                type="email"
+                value="<?= escapeHtml($email) ?>"
+                maxlength="60"
+                autocomplete="email"
+                placeholder="voce@exemplo.com"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="password">Senha</label>
+              <input
+                class="form-control"
+                id="password"
+                name="password"
+                type="password"
+                maxlength="72"
+                autocomplete="current-password"
+                placeholder="Digite sua senha"
+                required
+              />
+            </div>
+
+            <button class="button button--primary cadastro-submit" type="submit">Entrar</button>
+          </form>
+
+          <p class="cadastro-privacy">
+            Ainda não tem conta? <a href="cadastro.php">Criar conta</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

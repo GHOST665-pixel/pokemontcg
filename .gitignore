@@ -1,0 +1,11 @@
+# Credenciais locais do MySQL
+config/database.local.php
+
+# Arquivos do sistema
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Arquivos temporários
+*.log
+*.tmp
