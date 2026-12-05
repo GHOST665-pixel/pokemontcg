@@ -1,10 +1,7 @@
--- Execute apenas uma vez se a tabela USUARIO já foi criada
--- com o script antigo, que não tinha senha e índices únicos.
+-- Opcional: garante que um e-mail só possa ser usado em uma conta.
+-- Recomendado porque o login é feito por e-mail e senha.
 
-USE POKEMON;
+USE pokemontcg;
 
-ALTER TABLE USUARIO
-    ADD COLUMN SENHA_USUARIO VARCHAR(255) NOT NULL AFTER EMAIL_USUARIO,
-    MODIFY CONTATO_USUARIO VARCHAR(15) NOT NULL,
-    ADD UNIQUE KEY UQ_USUARIO_CPF (CPF_USUARIO),
-    ADD UNIQUE KEY UQ_USUARIO_EMAIL (EMAIL_USUARIO);
+ALTER TABLE usuario
+    ADD UNIQUE KEY uq_usuario_email (usuario_email);

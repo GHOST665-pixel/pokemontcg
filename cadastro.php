@@ -20,32 +20,27 @@ function escapeHtml(mixed $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function formatCpf(string $cpf): string
+function formatTelefone(string $usuario_telefone): string
 {
-    if (strlen($cpf) !== 11) {
-        return $cpf;
+    if (strlen($usuario_telefone) === 11) {
+        return sprintf(
+            '(%s) %s-%s',
+            substr($usuario_telefone, 0, 2),
+            substr($usuario_telefone, 2, 5),
+            substr($usuario_telefone, 7, 4)
+        );
     }
 
-    return sprintf(
-        '%s.%s.%s-%s',
-        substr($cpf, 0, 3),
-        substr($cpf, 3, 3),
-        substr($cpf, 6, 3),
-        substr($cpf, 9, 2)
-    );
-}
-
-function formatContact(string $contact): string
-{
-    if (strlen($contact) === 11) {
-        return sprintf('(%s) %s-%s', substr($contact, 0, 2), substr($contact, 2, 5), substr($contact, 7, 4));
+    if (strlen($usuario_telefone) === 10) {
+        return sprintf(
+            '(%s) %s-%s',
+            substr($usuario_telefone, 0, 2),
+            substr($usuario_telefone, 2, 4),
+            substr($usuario_telefone, 6, 4)
+        );
     }
 
-    if (strlen($contact) === 10) {
-        return sprintf('(%s) %s-%s', substr($contact, 0, 2), substr($contact, 2, 4), substr($contact, 6, 4));
-    }
-
-    return $contact;
+    return $usuario_telefone;
 }
 
 function csrfToken(): string
@@ -77,10 +72,11 @@ unset(
     $_SESSION['cadastro_erro_banco']
 );
 
-$name = (string) ($oldInput['name'] ?? '');
-$cpf = (string) ($oldInput['cpf'] ?? '');
-$email = (string) ($oldInput['email'] ?? '');
-$contact = (string) ($oldInput['contact'] ?? '');
+$usuario_username = (string) ($oldInput['usuario_username'] ?? '');
+$usuario_primnome = (string) ($oldInput['usuario_primnome'] ?? '');
+$usuario_sobrenome = (string) ($oldInput['usuario_sobrenome'] ?? '');
+$usuario_email = (string) ($oldInput['usuario_email'] ?? '');
+$usuario_telefone = (string) ($oldInput['usuario_telefone'] ?? '');
 $token = csrfToken();
 ?>
 <!doctype html>
@@ -116,7 +112,6 @@ $token = csrfToken();
             <small>Seu fichário de cartas</small>
           </span>
         </a>
-
         <a class="button button--ghost cadastro-header__back" href="index.html">Voltar para a home</a>
       </div>
     </header>
@@ -157,7 +152,7 @@ $token = csrfToken();
           <?php if ($successMessage !== null): ?>
             <div class="cadastro-alert cadastro-alert--success" role="status">
               <span aria-hidden="true">✓</span>
-              <p><?= escapeHtml($successMessage) ?></p>
+              <p><?= escapeHtml($successMessage) ?> <a href="login.php">Entrar</a></p>
             </div>
           <?php endif; ?>
 
@@ -183,124 +178,143 @@ $token = csrfToken();
           <form class="cadastro-form" method="post" action="salvar.php">
             <input type="hidden" name="csrf_token" value="<?= escapeHtml($token) ?>" />
 
+            <div class="form-row">
+              <div class="form-field">
+                <label for="usuario_primnome">Primeiro nome</label>
+                <input
+                  class="form-control<?= isset($errors['usuario_primnome']) ? ' is-invalid' : '' ?>"
+                  id="usuario_primnome"
+                  name="usuario_primnome"
+                  type="text"
+                  value="<?= escapeHtml($usuario_primnome) ?>"
+                  minlength="2"
+                  maxlength="45"
+                  autocomplete="given-name"
+                  placeholder="Seu primeiro nome"
+                  required
+                  <?= isset($errors['usuario_primnome']) ? 'aria-invalid="true" aria-describedby="usuario_primnome-error"' : '' ?>
+                />
+                <?php if (isset($errors['usuario_primnome'])): ?>
+                  <span class="form-error" id="usuario_primnome-error"><?= escapeHtml($errors['usuario_primnome']) ?></span>
+                <?php endif; ?>
+              </div>
+
+              <div class="form-field">
+                <label for="usuario_sobrenome">Sobrenome</label>
+                <input
+                  class="form-control<?= isset($errors['usuario_sobrenome']) ? ' is-invalid' : '' ?>"
+                  id="usuario_sobrenome"
+                  name="usuario_sobrenome"
+                  type="text"
+                  value="<?= escapeHtml($usuario_sobrenome) ?>"
+                  minlength="2"
+                  maxlength="90"
+                  autocomplete="family-name"
+                  placeholder="Seu sobrenome"
+                  required
+                  <?= isset($errors['usuario_sobrenome']) ? 'aria-invalid="true" aria-describedby="usuario_sobrenome-error"' : '' ?>
+                />
+                <?php if (isset($errors['usuario_sobrenome'])): ?>
+                  <span class="form-error" id="usuario_sobrenome-error"><?= escapeHtml($errors['usuario_sobrenome']) ?></span>
+                <?php endif; ?>
+              </div>
+            </div>
+
             <div class="form-field">
-              <label for="name">Nome</label>
+              <label for="usuario_username">Nome de usuário</label>
               <input
-                class="form-control<?= isset($errors['name']) ? ' is-invalid' : '' ?>"
-                id="name"
-                name="name"
+                class="form-control<?= isset($errors['usuario_username']) ? ' is-invalid' : '' ?>"
+                id="usuario_username"
+                name="usuario_username"
                 type="text"
-                value="<?= escapeHtml($name) ?>"
-                minlength="2"
-                maxlength="70"
-                autocomplete="name"
-                placeholder="Como você quer ser chamado?"
+                value="<?= escapeHtml($usuario_username) ?>"
+                minlength="3"
+                maxlength="45"
+                autocomplete="username"
+                placeholder="Escolha um nome de usuário"
                 required
-                <?= isset($errors['name']) ? 'aria-invalid="true" aria-describedby="name-error"' : '' ?>
+                <?= isset($errors['usuario_username']) ? 'aria-invalid="true" aria-describedby="usuario_username-error"' : '' ?>
               />
-              <?php if (isset($errors['name'])): ?>
-                <span class="form-error" id="name-error"><?= escapeHtml($errors['name']) ?></span>
+              <?php if (isset($errors['usuario_username'])): ?>
+                <span class="form-error" id="usuario_username-error"><?= escapeHtml($errors['usuario_username']) ?></span>
               <?php endif; ?>
             </div>
 
-            <div class="form-row">
-              <div class="form-field">
-                <label for="cpf">CPF</label>
-                <input
-                  class="form-control<?= isset($errors['cpf']) ? ' is-invalid' : '' ?>"
-                  id="cpf"
-                  name="cpf"
-                  type="text"
-                  value="<?= escapeHtml(formatCpf($cpf)) ?>"
-                  maxlength="14"
-                  inputmode="numeric"
-                  autocomplete="off"
-                  placeholder="000.000.000-00"
-                  required
-                  <?= isset($errors['cpf']) ? 'aria-invalid="true" aria-describedby="cpf-error"' : '' ?>
-                />
-                <?php if (isset($errors['cpf'])): ?>
-                  <span class="form-error" id="cpf-error"><?= escapeHtml($errors['cpf']) ?></span>
-                <?php endif; ?>
-              </div>
-
-              <div class="form-field">
-                <label for="contact">Contato</label>
-                <input
-                  class="form-control<?= isset($errors['contact']) ? ' is-invalid' : '' ?>"
-                  id="contact"
-                  name="contact"
-                  type="tel"
-                  value="<?= escapeHtml(formatContact($contact)) ?>"
-                  maxlength="15"
-                  inputmode="tel"
-                  autocomplete="tel"
-                  placeholder="(11) 99999-9999"
-                  required
-                  <?= isset($errors['contact']) ? 'aria-invalid="true" aria-describedby="contact-error"' : '' ?>
-                />
-                <?php if (isset($errors['contact'])): ?>
-                  <span class="form-error" id="contact-error"><?= escapeHtml($errors['contact']) ?></span>
-                <?php endif; ?>
-              </div>
-            </div>
-
             <div class="form-field">
-              <label for="email">E-mail</label>
+              <label for="usuario_email">E-mail</label>
               <input
-                class="form-control<?= isset($errors['email']) ? ' is-invalid' : '' ?>"
-                id="email"
-                name="email"
+                class="form-control<?= isset($errors['usuario_email']) ? ' is-invalid' : '' ?>"
+                id="usuario_email"
+                name="usuario_email"
                 type="email"
-                value="<?= escapeHtml($email) ?>"
-                maxlength="70"
+                value="<?= escapeHtml($usuario_email) ?>"
+                maxlength="60"
                 autocomplete="email"
                 inputmode="email"
                 placeholder="voce@exemplo.com"
                 required
-                <?= isset($errors['email']) ? 'aria-invalid="true" aria-describedby="email-error"' : '' ?>
+                <?= isset($errors['usuario_email']) ? 'aria-invalid="true" aria-describedby="usuario_email-error"' : '' ?>
               />
-              <?php if (isset($errors['email'])): ?>
-                <span class="form-error" id="email-error"><?= escapeHtml($errors['email']) ?></span>
+              <?php if (isset($errors['usuario_email'])): ?>
+                <span class="form-error" id="usuario_email-error"><?= escapeHtml($errors['usuario_email']) ?></span>
               <?php endif; ?>
             </div>
 
             <div class="form-field">
-              <label for="password">Senha</label>
+              <label for="usuario_telefone">Telefone (opcional)</label>
               <input
-                class="form-control<?= isset($errors['password']) ? ' is-invalid' : '' ?>"
-                id="password"
-                name="password"
+                class="form-control<?= isset($errors['usuario_telefone']) ? ' is-invalid' : '' ?>"
+                id="usuario_telefone"
+                name="usuario_telefone"
+                type="tel"
+                value="<?= escapeHtml(formatTelefone($usuario_telefone)) ?>"
+                maxlength="15"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="(11) 99999-9999"
+                <?= isset($errors['usuario_telefone']) ? 'aria-invalid="true" aria-describedby="usuario_telefone-error"' : '' ?>
+              />
+              <?php if (isset($errors['usuario_telefone'])): ?>
+                <span class="form-error" id="usuario_telefone-error"><?= escapeHtml($errors['usuario_telefone']) ?></span>
+              <?php endif; ?>
+            </div>
+
+            <div class="form-field">
+              <label for="usuario_senha">Senha</label>
+              <input
+                class="form-control<?= isset($errors['usuario_senha']) ? ' is-invalid' : '' ?>"
+                id="usuario_senha"
+                name="usuario_senha"
                 type="password"
                 minlength="8"
                 maxlength="72"
                 autocomplete="new-password"
                 placeholder="Crie uma senha segura"
                 required
-                <?= isset($errors['password']) ? 'aria-invalid="true" aria-describedby="password-help password-error"' : 'aria-describedby="password-help"' ?>
+                <?= isset($errors['usuario_senha']) ? 'aria-invalid="true" aria-describedby="password-help usuario_senha-error"' : 'aria-describedby="password-help"' ?>
               />
               <span class="form-help" id="password-help">Use pelo menos 8 caracteres, uma letra e um número.</span>
-              <?php if (isset($errors['password'])): ?>
-                <span class="form-error" id="password-error"><?= escapeHtml($errors['password']) ?></span>
+              <?php if (isset($errors['usuario_senha'])): ?>
+                <span class="form-error" id="usuario_senha-error"><?= escapeHtml($errors['usuario_senha']) ?></span>
               <?php endif; ?>
             </div>
 
             <div class="form-field">
-              <label for="password_confirmation">Confirme sua senha</label>
+              <label for="usuario_senha_confirmacao">Confirme sua senha</label>
               <input
-                class="form-control<?= isset($errors['password_confirmation']) ? ' is-invalid' : '' ?>"
-                id="password_confirmation"
-                name="password_confirmation"
+                class="form-control<?= isset($errors['usuario_senha_confirmacao']) ? ' is-invalid' : '' ?>"
+                id="usuario_senha_confirmacao"
+                name="usuario_senha_confirmacao"
                 type="password"
                 minlength="8"
                 maxlength="72"
                 autocomplete="new-password"
                 placeholder="Repita sua senha"
                 required
-                <?= isset($errors['password_confirmation']) ? 'aria-invalid="true" aria-describedby="password-confirmation-error"' : '' ?>
+                <?= isset($errors['usuario_senha_confirmacao']) ? 'aria-invalid="true" aria-describedby="usuario_senha_confirmacao-error"' : '' ?>
               />
-              <?php if (isset($errors['password_confirmation'])): ?>
-                <span class="form-error" id="password-confirmation-error"><?= escapeHtml($errors['password_confirmation']) ?></span>
+              <?php if (isset($errors['usuario_senha_confirmacao'])): ?>
+                <span class="form-error" id="usuario_senha_confirmacao-error"><?= escapeHtml($errors['usuario_senha_confirmacao']) ?></span>
               <?php endif; ?>
             </div>
 
@@ -309,7 +323,7 @@ $token = csrfToken();
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
             </button>
 
-            <p class="cadastro-privacy">Sua senha é protegida com hash e nunca é armazenada em texto puro.</p>
+            <p class="cadastro-privacy">Sua senha é armazenada como hash SHA-256, nunca em texto puro.</p>
           </form>
         </div>
       </section>

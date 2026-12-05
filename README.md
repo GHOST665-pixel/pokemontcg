@@ -12,7 +12,7 @@ Para uma visualização mais consistente, também é possível servir a pasta co
 
 ## Cadastro de usuário
 
-A página `cadastro.php` cadastra usuários no banco `POKEMON`, tabela `USUARIO`, do MySQL 8.0 usando PDO, consultas preparadas, token CSRF e `password_hash`. O formulário coleta nome, CPF, e-mail, contato e senha.
+A página `cadastro.php` cadastra usuários no banco `pokemontcg`, tabela `usuario`, do MySQL 8.0 usando PDO e consultas preparadas. O formulário coleta primeiro nome, sobrenome, nome de usuário, e-mail, telefone opcional e senha. O arquivo `salvar.php` valida os dados e grava a senha com SHA-256 binário em `usuario_senha BINARY(32)`.
 
 ### Configurar o banco
 
@@ -22,9 +22,9 @@ A página `cadastro.php` cadastra usuários no banco `POKEMON`, tabela `USUARIO`
 4. Inicie o MySQL Server e o Apache/PHP.
 5. Abra `cadastro.php` pelo navegador.
 
-O MySQL Workbench administra o MySQL Server; ele não substitui o servidor MySQL nem o runtime PHP. Em instalações XAMPP locais, as configurações usuais são `127.0.0.1`, porta `3306`, banco `POKEMON` e usuário `root`.
+O MySQL Workbench administra o MySQL Server; ele não substitui o servidor MySQL nem o runtime PHP. Em instalações XAMPP locais, as configurações usuais são `127.0.0.1`, porta `3306`, banco `pokemontcg` e usuário `root`.
 
-Se a tabela `USUARIO` já tiver sido criada pelo script antigo, execute uma única vez `database/migration-usuario.sql`. A coluna `SENHA_USUARIO` guarda apenas o hash da senha e o contato usa `VARCHAR(15)` para aceitar DDD e números com 10 ou 11 dígitos.
+O telefone é opcional e, quando informado, é salvo somente com os 10 ou 11 dígitos em `usuario_telefone`. Como o login usa e-mail, o arquivo opcional `database/migration-usuario.sql` pode ser executado uma vez para criar um índice único para `usuario_email`.
 
 O arquivo `config/database.local.php` está ignorado pelo Git para evitar publicação de credenciais. As mesmas opções podem ser fornecidas por `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASS`.
 
@@ -65,12 +65,14 @@ Para um projeto em produção, prefira `password_hash`/`password_verify` com uma
 - `app.js` — estado, navegação, filtros, arrastar/soltar, modal e exportação do fichário.
 - `data/collection.js` — dados compactos da coleção usada na demonstração.
 - `assets/collection/` — imagens locais dos registros adicionais da coleção.
-- `cadastro.php` — página de cadastro de usuário com PHP e MySQL 8.0.
-- `cadastro.css` — estilos da página de cadastro.
+- `cadastro.php` — formulário de cadastro de usuário.
+- `salvar.php` — validação e inserção do usuário no MySQL.
+- `login.php` — autenticação por e-mail e senha.
+- `cadastro.css` — estilos das páginas de cadastro e login.
 - `config/database.php` — configuração-base da conexão PDO.
 - `config/database.local.example.php` — modelo de configuração local do banco.
-- `database/schema.sql` — criação do banco `POKEMON` e das tabelas do projeto.
-- `database/migration-usuario.sql` — migração da tabela `USUARIO` criada pelo script antigo.
+- `database/schema.sql` — criação do banco `pokemontcg` e das tabelas do projeto.
+- `database/migration-usuario.sql` — índice único opcional para o e-mail de login.
 
 ## Dados
 

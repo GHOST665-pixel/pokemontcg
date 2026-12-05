@@ -14,20 +14,19 @@ function escapeHtml(mixed $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-$email = '';
+$usuario_email = '';
 $error = null;
 $databaseError = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = strtolower(trim((string) ($_POST['email'] ?? '')));
-    $password = (string) ($_POST['password'] ?? '');
+    $usuario_email = strtolower(trim((string) ($_POST['usuario_email'] ?? '')));
+    $usuario_senha = (string) ($_POST['usuario_senha'] ?? '');
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
+    if (!filter_var($usuario_email, FILTER_VALIDATE_EMAIL) || $usuario_senha === '') {
         $error = 'Informe um e-mail válido e uma senha.';
     } else {
         try {
             $config = require __DIR__ . '/config/database.php';
-            $config['database'] = 'pokemontcg';
 
             $dsn = sprintf(
                 'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
@@ -45,20 +44,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $statement = $pdo->prepare(
                 'SELECT usuario_id, usuario_username, usuario_primnome, usuario_sobrenome, usuario_email
                  FROM usuario
-                 WHERE usuario_email = :email AND usuario_senha = :senha
+                 WHERE usuario_email = :usuario_email AND usuario_senha = :usuario_senha
                  LIMIT 1'
             );
-            $statement->bindValue(':email', $email, PDO::PARAM_STR);
-            $statement->bindValue(':senha', hash('sha256', $password, true), PDO::PARAM_LOB);
+            $statement->bindValue(':usuario_email', $usuario_email, PDO::PARAM_STR);
+            $statement->bindValue(':usuario_senha', hash('sha256', $usuario_senha, true), PDO::PARAM_LOB);
             $statement->execute();
-            $user = $statement->fetch();
+            $usuario = $statement->fetch();
 
-            if ($user) {
+            if ($usuario) {
                 session_regenerate_id(true);
-                $_SESSION['usuario_id'] = (int) $user['usuario_id'];
-                $_SESSION['usuario_username'] = $user['usuario_username'];
-                $_SESSION['usuario_nome'] = $user['usuario_primnome'] . ' ' . $user['usuario_sobrenome'];
-                $_SESSION['usuario_email'] = $user['usuario_email'];
+                $_SESSION['usuario_id'] = (int) $usuario['usuario_id'];
+                $_SESSION['usuario_username'] = $usuario['usuario_username'];
+                $_SESSION['usuario_nome'] = $usuario['usuario_primnome'] . ' ' . $usuario['usuario_sobrenome'];
+                $_SESSION['usuario_email'] = $usuario['usuario_email'];
 
                 header('Location: collection.html');
                 exit;
@@ -139,13 +138,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
           <form class="cadastro-form" method="post" action="login.php">
             <div class="form-field">
-              <label for="email">E-mail</label>
+              <label for="usuario_email">E-mail</label>
               <input
                 class="form-control"
-                id="email"
-                name="email"
+                id="usuario_email"
+                name="usuario_email"
                 type="email"
-                value="<?= escapeHtml($email) ?>"
+                value="<?= escapeHtml($usuario_email) ?>"
                 maxlength="60"
                 autocomplete="email"
                 placeholder="voce@exemplo.com"
@@ -154,11 +153,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
             <div class="form-field">
-              <label for="password">Senha</label>
+              <label for="usuario_senha">Senha</label>
               <input
                 class="form-control"
-                id="password"
-                name="password"
+                id="usuario_senha"
+                name="usuario_senha"
                 type="password"
                 maxlength="72"
                 autocomplete="current-password"
