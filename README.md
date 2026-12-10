@@ -34,6 +34,21 @@ A página `login.php` autentica por e-mail e senha no banco `pokemontcg`, tabela
 
 Para um projeto em produção, prefira `password_hash`/`password_verify` com uma coluna `VARCHAR(255)` em vez de SHA-256 simples.
 
+## Fichários e TCGdex
+
+Depois do login, `perfil.php` permite criar e listar todos os fichários do usuário. Cada fichário começa vazio e pode ter nome personalizado — o padrão é **Meu fichário** — e capacidade de **60**, **155** ou **200** espaços.
+
+Em `fichario.php`, o usuário pode renomear ou excluir o fichário e adicionar, substituir ou remover cartas de cada espaço. As buscas usam a API pública [TCGdex](https://tcgdex.dev/), primeiro em português e depois em inglês quando não houver resultado.
+
+Cada carta salva no MySQL contém:
+
+- `carta_nome`: ID do objeto carta retornado pela TCGdex;
+- `carta_slot`: posição no fichário, começando em zero;
+- título, imagem, raridade, coleção e número local;
+- `carta_dados`: JSON completo retornado pela API.
+
+Para aplicar o editor em um banco antigo, faça backup e execute `database/migration-fichario.sql` uma única vez. O arquivo `database/schema.sql` já contém a estrutura atualizada para instalações novas.
+
 ## Recursos
 
 ### Página inicial
@@ -68,6 +83,13 @@ Para um projeto em produção, prefira `password_hash`/`password_verify` com uma
 - `cadastro.php` — formulário de cadastro de usuário.
 - `salvar.php` — validação e inserção do usuário no MySQL.
 - `login.php` — autenticação por e-mail e senha.
+- `perfil.php` — criação e listagem dos fichários do usuário.
+- `fichario.php` e `fichario-acao.php` — editor e ações dos fichários e cartas.
+- `fichario.js` e `fichario.css` — busca, modal e estilos do editor.
+- `api/cartas.php` — endpoint interno para consultas à TCGdex.
+- `includes/auth.php` — conexão, sessão, login e CSRF.
+- `includes/tcgdex.php` — integração e normalização dos dados da TCGdex.
+- `logout.php` — encerramento da sessão.
 - `cadastro.css` — estilos das páginas de cadastro e login.
 - `config/database.php` — configuração-base da conexão PDO.
 - `config/database.local.example.php` — modelo de configuração local do banco.

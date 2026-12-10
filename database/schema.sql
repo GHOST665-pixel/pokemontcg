@@ -18,12 +18,13 @@ CREATE TABLE IF NOT EXISTS usuario (
 
 CREATE TABLE IF NOT EXISTS fichario (
     fichario_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    fichario_nome VARCHAR(80) NOT NULL,
+    fichario_nome VARCHAR(80) NOT NULL DEFAULT 'Meu fichário',
     fichario_espacos INT NOT NULL,
     fichario_publico TINYINT NOT NULL DEFAULT 1,
     fichario_criado TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     usuario_id INT NOT NULL,
-    FOREIGN KEY (usuario_id) REFERENCES usuario(usuario_id)
+    FOREIGN KEY (usuario_id) REFERENCES usuario(usuario_id),
+    CONSTRAINT chk_fichario_espacos CHECK (fichario_espacos IN (60, 155, 200))
 );
 
 CREATE TABLE IF NOT EXISTS anuncio (
@@ -39,10 +40,19 @@ CREATE TABLE IF NOT EXISTS anuncio (
 
 CREATE TABLE IF NOT EXISTS carta (
     carta_id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    carta_nome VARCHAR(15) NOT NULL,
+    -- carta_nome armazena o ID do objeto carta retornado pela TCGdex.
+    carta_nome VARCHAR(100) NOT NULL,
+    carta_slot INT NOT NULL DEFAULT 0,
+    carta_titulo VARCHAR(160) NOT NULL,
+    carta_imagem VARCHAR(255),
+    carta_raridade VARCHAR(80),
+    carta_colecao VARCHAR(120),
+    carta_numero VARCHAR(30),
+    carta_dados JSON,
     fichario_id INT,
     anuncio_id INT,
-    FOREIGN KEY (fichario_id) REFERENCES fichario(fichario_id),
+    UNIQUE KEY uq_carta_fichario_slot (fichario_id, carta_slot),
+    FOREIGN KEY (fichario_id) REFERENCES fichario(fichario_id) ON DELETE CASCADE,
     FOREIGN KEY (anuncio_id) REFERENCES anuncio(anuncio_id)
 );
 

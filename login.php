@@ -5,7 +5,7 @@ declare(strict_types=1);
 session_start();
 
 if (!empty($_SESSION['usuario_id'])) {
-    header('Location: collection.html');
+    header('Location: perfil.php');
     exit;
 }
 
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['usuario_nome'] = $usuario['usuario_primnome'] . ' ' . $usuario['usuario_sobrenome'];
                 $_SESSION['usuario_email'] = $usuario['usuario_email'];
 
-                header('Location: collection.html');
+                header('Location: perfil.php');
                 exit;
             }
 
